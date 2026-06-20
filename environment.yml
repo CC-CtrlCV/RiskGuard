@@ -1,0 +1,20 @@
+name: riskguard
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy
+      - pandas
+      - scikit-learn
+      - imbalanced-learn
+      - lightgbm
+      - xgboost
+      - shap
+      - streamlit
+      - plotly
+      - pyyaml
+      - joblib
+      - pytest
+      - kaggle

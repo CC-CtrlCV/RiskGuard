@@ -1,0 +1,44 @@
+project:
+  name: RiskGuard Demo LightGBM
+  random_state: 42
+
+data:
+  raw_path: data/raw/demo_creditcard.csv
+  target_col: Class
+  time_col: Time
+  amount_col: Amount
+  id_col:
+
+split:
+  method: time
+  train_size: 0.60
+  valid_size: 0.20
+  test_size: 0.20
+
+features:
+  add_time_amount_features: true
+  drop_columns: []
+
+model:
+  name: lightgbm
+  class_weight: balanced
+  resampling: none
+  n_estimators: 300
+  learning_rate: 0.05
+  max_depth: -1
+
+threshold:
+  max_fpr: 0.005
+  review_capacity: 100
+  medium_threshold: 0.50
+  high_threshold: 0.90
+
+cost:
+  fraud_loss: 500.0
+  review_cost: 5.0
+  false_block_cost: 50.0
+
+artifacts:
+  model_path: artifacts/demo_lightgbm_model.joblib
+  predictions_path: reports/demo_lightgbm_predictions.csv
+  metrics_path: reports/demo_lightgbm_metrics.json

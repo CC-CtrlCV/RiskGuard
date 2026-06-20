@@ -1,0 +1,13 @@
+numpy
+pandas
+scikit-learn
+imbalanced-learn
+lightgbm
+xgboost
+shap
+streamlit
+plotly
+pyyaml
+joblib
+pytest
+kaggle

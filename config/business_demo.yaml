@@ -1,0 +1,44 @@
+project:
+  name: RiskGuard Business Demo
+  random_state: 42
+
+data:
+  raw_path: data/raw/business_transactions_demo.csv
+  target_col: is_fraud
+  time_col: timestamp
+  amount_col: amount
+  id_col: transaction_id
+
+split:
+  method: time
+  train_size: 0.60
+  valid_size: 0.20
+  test_size: 0.20
+
+features:
+  add_time_amount_features: true
+  drop_columns: []
+
+model:
+  name: lightgbm
+  class_weight: balanced
+  resampling: none
+  n_estimators: 350
+  learning_rate: 0.05
+  max_depth: -1
+
+threshold:
+  max_fpr: 0.01
+  review_capacity: 500
+  medium_threshold: 0.50
+  high_threshold: 0.90
+
+cost:
+  fraud_loss: 750.0
+  review_cost: 6.0
+  false_block_cost: 40.0
+
+artifacts:
+  model_path: artifacts/business_demo_model.joblib
+  predictions_path: reports/business_demo_predictions.csv
+  metrics_path: reports/business_demo_metrics.json

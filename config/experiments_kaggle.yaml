@@ -1,0 +1,37 @@
+base_config: config/config.yaml
+output_path: reports/experiment_summary.csv
+experiments:
+  - name: logistic_balanced
+    model:
+      name: logistic_regression
+      class_weight: balanced
+      resampling: none
+  - name: logistic_smote
+    model:
+      name: logistic_regression
+      class_weight:
+      resampling: smote
+  - name: lightgbm_balanced
+    model:
+      name: lightgbm
+      class_weight: balanced
+      resampling: none
+      n_estimators: 400
+      learning_rate: 0.05
+      max_depth: -1
+  - name: lightgbm_smote
+    model:
+      name: lightgbm
+      class_weight:
+      resampling: smote
+      n_estimators: 400
+      learning_rate: 0.05
+      max_depth: -1
+  - name: lightgbm_undersample
+    model:
+      name: lightgbm
+      class_weight:
+      resampling: random_undersample
+      n_estimators: 400
+      learning_rate: 0.05
+      max_depth: -1

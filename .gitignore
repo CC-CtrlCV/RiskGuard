@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.env
+.venv/
+venv/
+env/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local temporary files
+tmp/
+
+# Generated model artifacts and reports
+artifacts/*
+reports/*
+!artifacts/README.md
+!reports/README.md
+
+# Large or private raw data
+data/raw/creditcard.csv
+data/raw/smoke_*.csv
+config/kaggle/kaggle.json
+config/kaggle/access_token
+
+# Streamlit runtime
+.streamlit/secrets.toml
