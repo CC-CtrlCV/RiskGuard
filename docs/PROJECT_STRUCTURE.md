@@ -48,7 +48,7 @@
 | `.vscode/` | VS Code 本地配置，默认不提交。 |
 | `.agents/` | 本地工具/代理运行信息，默认不提交。 |
 | `.pytest_cache/` | pytest 默认缓存目录，当前项目已禁用缓存插件，默认不提交。 |
-| `.github/` | GitHub 项目自动化配置目录。 |
+| `.github/` | GitHub 项目自动化配置目录，当前用于存放 Actions workflow。 |
 
 ## `app/`
 
